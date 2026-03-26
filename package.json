@@ -1,0 +1,31 @@
+{
+  "name": "sloptastic",
+  "version": "1.0.0",
+  "description": "A Claude Code skill that roasts SaaS founders for building content slop. By goBOFU.",
+  "bin": {
+    "sloptastic": "./bin/install.mjs"
+  },
+  "keywords": [
+    "claude-code",
+    "claude-code-skill",
+    "saas",
+    "content-marketing",
+    "bofu",
+    "gobofu",
+    "slop",
+    "ai-slop"
+  ],
+  "author": "goBOFU <hello@gobofu.com> (https://gobofu.com)",
+  "license": "MIT",
+  "homepage": "https://gobofu.com/tools/sloptastic",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tofuchick3n/sloptastic"
+  },
+  "files": [
+    "bin/",
+    "skill/",
+    "README.md",
+    "LICENSE"
+  ]
+}
