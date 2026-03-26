@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 import { homedir } from "os";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const skillSource = join(__dirname, "..", "skill");
+const pkgRoot = join(__dirname, "..");
 const skillTarget = join(homedir(), ".claude", "skills", "sloptastic");
 
 const RESET = "\x1b[0m";
@@ -32,9 +32,11 @@ if (existsSync(skillTarget)) {
   console.log(`${YELLOW}Sloptastic is already installed. Updating...${RESET}\n`);
 }
 
-// Copy skill files
+// Copy skill files (only SKILL.md and references/)
 try {
-  cpSync(skillSource, skillTarget, { recursive: true });
+  mkdirSync(skillTarget, { recursive: true });
+  cpSync(join(pkgRoot, "SKILL.md"), join(skillTarget, "SKILL.md"));
+  cpSync(join(pkgRoot, "references"), join(skillTarget, "references"), { recursive: true });
   console.log(`${GREEN}Installed to ${skillTarget}${RESET}\n`);
   console.log(`${BOLD}Usage:${RESET} In any Claude Code session, type ${BOLD}/sloptastic${RESET}`);
   console.log(`${DIM}or just tell Claude "slop check this content idea"${RESET}\n`);
@@ -42,6 +44,6 @@ try {
   console.log();
 } catch (err) {
   console.error(`${RED}Installation failed: ${err.message}${RESET}`);
-  console.error(`\nManual install: copy the 'skill' folder to ~/.claude/skills/sloptastic/`);
+  console.error(`\nManual install: copy SKILL.md and references/ to ~/.claude/skills/sloptastic/`);
   process.exit(1);
 }

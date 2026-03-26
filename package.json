@@ -1,6 +1,6 @@
 {
   "name": "sloptastic",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A Claude Code skill that roasts SaaS founders for building content slop. By goBOFU.",
   "bin": {
     "sloptastic": "./bin/install.mjs"
@@ -24,7 +24,8 @@
   },
   "files": [
     "bin/",
-    "skill/",
+    "SKILL.md",
+    "references/",
     "README.md",
     "LICENSE"
   ]
